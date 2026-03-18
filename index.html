@@ -1,0 +1,1625 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TOGAF 9.2 — Marco de Arquitectura Empresarial</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Mono:wght@300;400;500&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <nav>
+      <div class="nav-logo">TOGAF 9.2 — AE Framework</div>
+      <ul class="nav-links">
+        <li><a href="#intro">Intro</a></li>
+        <li><a href="#adm">ADM</a></li>
+        <li><a href="#dominios">Dominios</a></li>
+        <li><a href="#contenido">Contenido</a></li>
+        <li><a href="#continuum">Continuum</a></li>
+        <li><a href="#gobernanza">Gobernanza</a></li>
+        <li><a href="#explorador">Explorador</a></li>
+        <li><a href="#quiz">Quiz</a></li>
+      </ul>
+      <button
+        class="nav-toggle"
+        onclick="document.getElementById('mm').classList.toggle('open')"
+        aria-label="Menu"
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+    <div class="mobile-menu" id="mm">
+      <a
+        href="#intro"
+        onclick="this.closest('.mobile-menu').classList.remove('open')"
+        >Intro</a
+      >
+      <a
+        href="#adm"
+        onclick="this.closest('.mobile-menu').classList.remove('open')"
+        >ADM</a
+      >
+      <a
+        href="#dominios"
+        onclick="this.closest('.mobile-menu').classList.remove('open')"
+        >Dominios</a
+      >
+      <a
+        href="#contenido"
+        onclick="this.closest('.mobile-menu').classList.remove('open')"
+        >Contenido</a
+      >
+      <a
+        href="#continuum"
+        onclick="this.closest('.mobile-menu').classList.remove('open')"
+        >Continuum</a
+      >
+      <a
+        href="#gobernanza"
+        onclick="this.closest('.mobile-menu').classList.remove('open')"
+        >Gobernanza</a
+      >
+      <a
+        href="#explorador"
+        onclick="this.closest('.mobile-menu').classList.remove('open')"
+        >Explorador</a
+      >
+      <a
+        href="#quiz"
+        onclick="this.closest('.mobile-menu').classList.remove('open')"
+        >Quiz →</a
+      >
+    </div>
+
+    <section class="hero">
+      <div class="hero-bg-circle c1"></div>
+      <div class="hero-bg-circle c2"></div>
+      <div class="hero-ghost">TOGAF</div>
+      <div style="z-index: 2">
+        <div class="hero-tag" data-aos="fade-right" data-aos-duration="700">
+          Análisis Exhaustivo 2026
+        </div>
+        <h1 data-aos="fade-up" data-aos-delay="80">
+          Marco de<br /><em>Arquitectura</em><br />Empresarial
+        </h1>
+        <p class="hero-sub" data-aos="fade-up" data-aos-delay="160">
+          TOGAF 9.2 — Estándar abierto que alinea la estrategia de negocio con
+          los sistemas de información y la infraestructura tecnológica.
+        </p>
+        <div class="hero-btns" data-aos="fade-up" data-aos-delay="240">
+          <a href="#intro" class="btn btn-primary">Explorar el Marco ↓</a>
+          <a href="#quiz" class="btn btn-outline">Ir al Quiz →</a>
+        </div>
+      </div>
+      <div class="hero-right" data-aos="fade-left" data-aos-delay="160">
+        <div class="stat-grid">
+          <div class="stat-box">
+            <div class="stat-num">6</div>
+            <div class="stat-label">Componentes del Marco</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">8+</div>
+            <div class="stat-label">Fases del Ciclo ADM</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">4</div>
+            <div class="stat-label">Dominios de Arquitectura</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">∞</div>
+            <div class="stat-label">Reutilización de Artefactos</div>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-ind"><span>Scroll</span></div>
+    </section>
+
+    <div class="marquee-strip">
+      <div class="marquee-inner">
+        <span>MÉTODO</span><span class="g">ADM</span><span>ARQUITECTURA</span
+        ><span class="b">TOGAF 9.2</span> <span>GOBERNANZA</span
+        ><span class="g">ENTERPRISE CONTINUUM</span><span>DOMINIOS</span
+        ><span class="b">BUILDING BLOCKS</span> <span>ESTRATEGIA</span
+        ><span class="g">TRANSFORMACIÓN DIGITAL</span><span>MÉTODO</span
+        ><span class="b">ADM</span> <span>ARQUITECTURA</span
+        ><span class="g">TOGAF 9.2</span><span>GOBERNANZA</span
+        ><span class="b">ENTERPRISE CONTINUUM</span> <span>DOMINIOS</span
+        ><span class="g">BUILDING BLOCKS</span><span>ESTRATEGIA</span
+        ><span class="b">TRANSFORMACIÓN DIGITAL</span>
+      </div>
+    </div>
+
+    <section id="intro" class="navy">
+      <div class="section-header">
+        <div class="section-num" data-aos="fade-right">01</div>
+        <div>
+          <h2 data-aos="fade-up">
+            ¿Qué es TOGAF?<span>Definición, propósito y fórmula central</span>
+          </h2>
+        </div>
+      </div>
+      <div
+        style="
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 4rem;
+          align-items: center;
+        "
+      >
+        <div data-aos="fade-right" data-aos-delay="80">
+          <p style="color: var(--muted); margin-bottom: 1.3rem">
+            El estándar TOGAF es un
+            <strong style="color: var(--white)"
+              >marco de trabajo abierto y consensuado</strong
+            >
+            para desarrollar Arquitectura Empresarial, cuyo objetivo es alinear
+            la estrategia del negocio con los sistemas de información y la
+            infraestructura tecnológica.
+          </p>
+          <p style="color: var(--muted); margin-bottom: 1.3rem">
+            Proporciona un método estructurado para diseñar arquitectura
+            empresarial, un modelo para organizar artefactos arquitectónicos y
+            herramientas para gobernar la arquitectura.
+          </p>
+          <p style="color: var(--muted); margin-bottom: 2rem">
+            Este enfoque permite gestionar la complejidad de los sistemas
+            empresariales y facilitar la
+            <strong style="color: var(--green)">transformación digital</strong>
+            de manera sistemática.
+          </p>
+          <div class="tags">
+            <span class="tag g">Estándar Abierto</span
+            ><span class="tag g">The Open Group</span>
+            <span class="tag b">Arquitectura Empresarial</span
+            ><span class="tag">Transformación Digital</span
+            ><span class="tag">Gobernanza IT</span>
+          </div>
+        </div>
+        <div class="formula-box" data-aos="fade-left" data-aos-delay="160">
+          <div class="formula">
+            TOGAF<br /><span>= Método (ADM)</span><br /><span
+              >+ Contenido (ACF)</span
+            ><br /><span>+ Herramientas</span><br /><span>+ Gobernanza</span>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top: 5rem" data-aos="fade-up">
+        <div
+          style="
+            font-family: &quot;DM Mono&quot;, monospace;
+            font-size: 0.62rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--blue);
+            margin-bottom: 1.8rem;
+          "
+        >
+          Estructura Conceptual — 6 Componentes Principales
+        </div>
+        <table class="ctable">
+          <tr>
+            <td>ADM</td>
+            <td>
+              Método iterativo para desarrollar la arquitectura de forma
+              estructurada y controlada
+            </td>
+          </tr>
+          <tr>
+            <td>Dominios de Arquitectura</td>
+            <td>
+              Cuatro áreas de análisis: Negocio, Datos, Aplicaciones y
+              Tecnología
+            </td>
+          </tr>
+          <tr>
+            <td>Guidelines & Techniques</td>
+            <td>
+              Técnicas y buenas prácticas metodológicas para el proceso de
+              arquitectura
+            </td>
+          </tr>
+          <tr>
+            <td>Architecture Content Framework</td>
+            <td>
+              Modelo estructural de artefactos, deliverables y building blocks
+              reutilizables
+            </td>
+          </tr>
+          <tr>
+            <td>Enterprise Continuum & Tools</td>
+            <td>
+              Clasificación y reutilización de arquitecturas y soluciones desde
+              lo genérico a lo específico
+            </td>
+          </tr>
+          <tr>
+            <td>Architecture Capability Framework</td>
+            <td>
+              Gobernanza y organización formal de la práctica de arquitectura en
+              la empresa
+            </td>
+          </tr>
+        </table>
+      </div>
+    </section>
+
+    <section id="adm">
+      <div class="section-header">
+        <div class="section-num" data-aos="fade-right">02</div>
+        <div>
+          <h2 data-aos="fade-up">
+            Architecture Development Method<span
+              >El ciclo iterativo central — de la estrategia a la solución</span
+            >
+          </h2>
+        </div>
+      </div>
+      <div class="phase-grid" data-aos="fade-up">
+        <div class="phase-card">
+          <div class="phase-letter">P</div>
+          <div class="phase-name">Preliminary</div>
+          <div class="phase-desc">
+            Preparar la capacidad de arquitectura organizacional
+          </div>
+        </div>
+        <div class="phase-card">
+          <div class="phase-letter">A</div>
+          <div class="phase-name">Architecture Vision</div>
+          <div class="phase-desc">
+            Definir la visión, alcance y stakeholders clave
+          </div>
+        </div>
+        <div class="phase-card">
+          <div class="phase-letter">B</div>
+          <div class="phase-name">Business Architecture</div>
+          <div class="phase-desc">Diseñar la arquitectura de negocio</div>
+        </div>
+        <div class="phase-card">
+          <div class="phase-letter">C</div>
+          <div class="phase-name">IS Architecture</div>
+          <div class="phase-desc">Arquitectura de datos y de aplicaciones</div>
+        </div>
+        <div class="phase-card">
+          <div class="phase-letter">D</div>
+          <div class="phase-name">Technology Architecture</div>
+          <div class="phase-desc">
+            Infraestructura, plataformas y tecnología
+          </div>
+        </div>
+        <div class="phase-card">
+          <div class="phase-letter">E</div>
+          <div class="phase-name">Opportunities & Solutions</div>
+          <div class="phase-desc">Identificar oportunidades y gap analysis</div>
+        </div>
+        <div class="phase-card">
+          <div class="phase-letter">F</div>
+          <div class="phase-name">Migration Planning</div>
+          <div class="phase-desc">
+            Planificar la transición hacia la arquitectura objetivo
+          </div>
+        </div>
+        <div class="phase-card">
+          <div class="phase-letter">G</div>
+          <div class="phase-name">Implementation Governance</div>
+          <div class="phase-desc">Gobernar la implementación de proyectos</div>
+        </div>
+        <div class="phase-card">
+          <div class="phase-letter">H</div>
+          <div class="phase-name">Architecture Change Mgmt</div>
+          <div class="phase-desc">
+            Gestionar el cambio arquitectónico continuo
+          </div>
+        </div>
+      </div>
+      <div
+        style="
+          border: 1px solid var(--line);
+          padding: 1.4rem 2rem;
+          background: rgba(26, 125, 224, 0.07);
+          display: flex;
+          align-items: center;
+          gap: 1.5rem;
+          margin-bottom: 4rem;
+          flex-wrap: wrap;
+        "
+        data-aos="fade-up"
+      >
+        <span
+          style="
+            font-family: &quot;DM Mono&quot;, monospace;
+            font-size: 0.58rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--green);
+          "
+          >⟳ Transversal</span
+        >
+        <span
+          style="
+            font-family: &quot;Playfair Display&quot;, serif;
+            font-weight: 700;
+          "
+          >Requirements Management</span
+        >
+        <span
+          style="font-size: 0.88rem; color: var(--muted); font-style: italic"
+          >Gestiona y valida los requisitos durante todo el ciclo ADM</span
+        >
+      </div>
+      <div data-aos="fade-up">
+        <div
+          style="
+            font-family: &quot;DM Mono&quot;, monospace;
+            font-size: 0.62rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--blue);
+            margin-bottom: 1.8rem;
+          "
+        >
+          Pautas y Técnicas del ADM
+        </div>
+        <div class="accordion">
+          <button class="accordion-trigger" onclick="toggleAcc(this)">
+            <div class="accordion-trigger-left">
+              <span class="accordion-index">T1</span>
+              <div>
+                <div class="accordion-title">Gestión de Stakeholders</div>
+                <div class="accordion-subtitle">
+                  Identificar actores y gestionar sus expectativas
+                </div>
+              </div>
+            </div>
+            <div class="accordion-icon">+</div>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-inner solo">
+              <p>
+                Técnica para identificar todos los actores con interés en la
+                arquitectura empresarial y gestionar sus expectativas,
+                preocupaciones y requerimientos durante todo el proceso ADM.
+              </p>
+              <div class="tags">
+                <span class="tag b">Mapa de Poder/Interés</span
+                ><span class="tag b">Concern Matrix</span
+                ><span class="tag">Viewpoints</span
+                ><span class="tag">Views</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="accordion">
+          <button class="accordion-trigger" onclick="toggleAcc(this)">
+            <div class="accordion-trigger-left">
+              <span class="accordion-index">T2</span>
+              <div>
+                <div class="accordion-title">
+                  Business Scenarios & Gap Analysis
+                </div>
+                <div class="accordion-subtitle">
+                  Capturar requisitos y medir distancias arquitectónicas
+                </div>
+              </div>
+            </div>
+            <div class="accordion-icon">+</div>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-inner">
+              <div>
+                <h3 style="color: var(--white)">Business Scenarios</h3>
+                <p>
+                  Técnica para capturar requisitos empresariales a partir de
+                  situaciones reales de negocio.
+                </p>
+              </div>
+              <div>
+                <h3 style="color: var(--white)">Gap Analysis</h3>
+                <p>
+                  Diferencias entre la
+                  <strong style="color: var(--green)"
+                    >Arquitectura Baseline</strong
+                  >
+                  (actual) y la
+                  <strong style="color: var(--blue)"
+                    >Arquitectura Target</strong
+                  >
+                  (objetivo).
+                </p>
+                <div class="tags">
+                  <span class="tag g">Baseline</span
+                  ><span class="tag b">Target</span
+                  ><span class="tag">Roadmap</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="accordion">
+          <button class="accordion-trigger" onclick="toggleAcc(this)">
+            <div class="accordion-trigger-left">
+              <span class="accordion-index">T3</span>
+              <div>
+                <div class="accordion-title">
+                  Capability-Based Planning & Risk Management
+                </div>
+                <div class="accordion-subtitle">
+                  Planificación por capacidades y gestión de riesgos
+                </div>
+              </div>
+            </div>
+            <div class="accordion-icon">+</div>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-inner">
+              <div>
+                <h3 style="color: var(--white)">Capability-Based Planning</h3>
+                <p>
+                  Planificación basada en las capacidades organizacionales
+                  reales, alineando la arquitectura con lo que la empresa puede
+                  ejecutar efectivamente.
+                </p>
+              </div>
+              <div>
+                <h3 style="color: var(--white)">Risk Management</h3>
+                <p>
+                  Gestión sistemática de riesgos durante la transformación
+                  empresarial. Identifica, evalúa y mitiga amenazas en cada fase
+                  del ADM.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="dominios" class="light">
+      <div class="section-header">
+        <div class="section-num" data-aos="fade-right">03</div>
+        <div>
+          <h2 data-aos="fade-up" style="color: var(--ink)">
+            Dominios de Arquitectura<span
+              >Las cuatro perspectivas de la organización</span
+            >
+          </h2>
+        </div>
+      </div>
+      <div class="domains-grid" data-aos="fade-up">
+        <div class="domain-card" data-n="01">
+          <div class="domain-icon">🏛</div>
+          <h3>Arquitectura de Negocio</h3>
+          <p>Estrategia, procesos y estructura organizacional</p>
+        </div>
+        <div class="domain-card" data-n="02">
+          <div class="domain-icon">🗄</div>
+          <h3>Arquitectura de Datos</h3>
+          <p>Gestión y estructura de la información empresarial</p>
+        </div>
+        <div class="domain-card" data-n="03">
+          <div class="domain-icon">⚙</div>
+          <h3>Arquitectura de Aplicaciones</h3>
+          <p>Sistemas y software que soportan los procesos</p>
+        </div>
+        <div class="domain-card" data-n="04">
+          <div class="domain-icon">🖧</div>
+          <h3>Arquitectura Tecnológica</h3>
+          <p>Infraestructura, plataformas y componentes técnicos</p>
+        </div>
+      </div>
+      <div style="margin-top: 4rem" data-aos="fade-up" data-aos-delay="100">
+        <div
+          style="
+            font-family: &quot;DM Mono&quot;, monospace;
+            font-size: 0.62rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--blue);
+            margin-bottom: 1.5rem;
+            text-align: center;
+          "
+        >
+          Relación Jerárquica — Alineación Estrategia → Tecnología
+        </div>
+        <div class="flow-chain">
+          <div class="flow-item">
+            <div class="flow-lbl">Punto de Partida</div>
+            <div class="flow-name">Estrategia del Negocio</div>
+          </div>
+          <div class="flow-item">
+            <div class="flow-lbl">Dominio 1</div>
+            <div class="flow-name">Arquitectura de Negocio</div>
+          </div>
+          <div class="flow-item">
+            <div class="flow-lbl">Dominios 2 & 3</div>
+            <div class="flow-name">Datos & Aplicaciones</div>
+          </div>
+          <div class="flow-item">
+            <div class="flow-lbl">Dominio 4</div>
+            <div class="flow-name">Arquitectura Tecnológica</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contenido" class="dark-alt">
+      <div class="section-header">
+        <div class="section-num" data-aos="fade-right">04</div>
+        <div>
+          <h2 data-aos="fade-up">
+            Architecture Content Framework<span
+              >Estructura de la información arquitectónica generada</span
+            >
+          </h2>
+        </div>
+      </div>
+      <div class="accordion" data-aos="fade-up">
+        <button class="accordion-trigger" onclick="toggleAcc(this)">
+          <div class="accordion-trigger-left">
+            <span class="accordion-index">01</span>
+            <div>
+              <div class="accordion-title">Deliverables</div>
+              <div class="accordion-subtitle">
+                Productos formales y contractuales del proceso
+              </div>
+            </div>
+          </div>
+          <div class="accordion-icon">+</div>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-inner solo">
+            <p>
+              Los Deliverables son los productos formales aprobados por los
+              stakeholders. Representan los resultados tangibles del trabajo
+              arquitectónico en cada fase del ADM.
+            </p>
+            <div class="tags">
+              <span class="tag b">Architecture Definition Document</span
+              ><span class="tag b">Architecture Roadmap</span
+              ><span class="tag b">Architecture Vision</span
+              ><span class="tag">Architecture Contract</span
+              ><span class="tag">Statement of Architecture Work</span
+              ><span class="tag">Compliance Assessment</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="accordion" data-aos="fade-up" data-aos-delay="50">
+        <button class="accordion-trigger" onclick="toggleAcc(this)">
+          <div class="accordion-trigger-left">
+            <span class="accordion-index">02</span>
+            <div>
+              <div class="accordion-title">Artefactos</div>
+              <div class="accordion-subtitle">
+                Representaciones granulares de aspectos arquitectónicos
+                específicos
+              </div>
+            </div>
+          </div>
+          <div class="accordion-icon">+</div>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-inner">
+            <div>
+              <h3 style="color: var(--white)">Tipos de Artefactos</h3>
+              <p>
+                Representaciones granulares de aspectos arquitectónicos
+                específicos.
+              </p>
+            </div>
+            <div>
+              <div
+                style="
+                  border: 1px solid var(--line);
+                  padding: 1rem;
+                  margin-bottom: 0.5rem;
+                "
+              >
+                <span
+                  class="tag b"
+                  style="margin-bottom: 0.4rem; display: inline-block"
+                  >Catálogos</span
+                >
+                <p style="font-size: 0.85rem; color: var(--muted)">
+                  Listas de elementos organizados sistemáticamente
+                </p>
+              </div>
+              <div
+                style="
+                  border: 1px solid var(--line);
+                  padding: 1rem;
+                  margin-bottom: 0.5rem;
+                "
+              >
+                <span
+                  class="tag g"
+                  style="margin-bottom: 0.4rem; display: inline-block"
+                  >Matrices</span
+                >
+                <p style="font-size: 0.85rem; color: var(--muted)">
+                  Relaciones entre elementos en formato tabular cruzado
+                </p>
+              </div>
+              <div style="border: 1px solid var(--line); padding: 1rem">
+                <span
+                  class="tag"
+                  style="margin-bottom: 0.4rem; display: inline-block"
+                  >Diagramas</span
+                >
+                <p style="font-size: 0.85rem; color: var(--muted)">
+                  Representación visual de la arquitectura
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="accordion" data-aos="fade-up" data-aos-delay="100">
+        <button class="accordion-trigger" onclick="toggleAcc(this)">
+          <div class="accordion-trigger-left">
+            <span class="accordion-index">03</span>
+            <div>
+              <div class="accordion-title">Building Blocks</div>
+              <div class="accordion-subtitle">
+                Componentes reutilizables para arquitecturas modulares
+              </div>
+            </div>
+          </div>
+          <div class="accordion-icon">+</div>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-inner">
+            <div
+              style="
+                padding: 2rem;
+                background: rgba(26, 125, 224, 0.08);
+                border: 1px solid rgba(26, 125, 224, 0.2);
+              "
+            >
+              <span class="bb-badge blue">ABB</span>
+              <h3 style="color: var(--white)">Architecture Building Blocks</h3>
+              <p>
+                Definen las capacidades arquitectónicas necesarias,
+                independientes de la implementación.
+              </p>
+            </div>
+            <div
+              style="
+                padding: 2rem;
+                background: rgba(111, 186, 114, 0.08);
+                border: 1px solid rgba(111, 186, 114, 0.2);
+              "
+            >
+              <span class="bb-badge green">SBB</span>
+              <h3 style="color: var(--white)">Solution Building Blocks</h3>
+              <p>
+                Implementaciones tecnológicas concretas que satisfacen los ABB.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="continuum" class="navy">
+      <div class="section-header">
+        <div class="section-num" data-aos="fade-right">05</div>
+        <div>
+          <h2 data-aos="fade-up">
+            Enterprise Continuum<span
+              >Clasificación y reutilización de arquitecturas y soluciones</span
+            >
+          </h2>
+        </div>
+      </div>
+      <p
+        style="
+          color: var(--muted);
+          max-width: 680px;
+          margin-bottom: 3.5rem;
+          font-style: italic;
+        "
+        data-aos="fade-up"
+      >
+        El Enterprise Continuum organiza los artefactos desde lo más genérico
+        hasta lo más específico de la organización, facilitando la reutilización
+        y evolución de arquitecturas.
+      </p>
+      <div data-aos="fade-up" data-aos-delay="80">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            font-family: &quot;DM Mono&quot;, monospace;
+            font-size: 0.58rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 0.6rem;
+          "
+        >
+          <span>← Genérico / Reutilizable</span
+          ><span>Específico / Propietario →</span>
+        </div>
+        <div
+          style="
+            height: 3px;
+            background: linear-gradient(
+              to right,
+              rgba(26, 125, 224, 0.2),
+              var(--blue)
+            );
+            margin-bottom: 3rem;
+          "
+        ></div>
+        <div class="continuum-levels">
+          <div class="c-level">
+            <div class="c-level-num">I</div>
+            <div class="c-level-name">Foundation Architectures</div>
+            <p>Fundamentos genéricos y universales</p>
+          </div>
+          <div class="c-level">
+            <div class="c-level-num">II</div>
+            <div class="c-level-name">Common Systems Architectures</div>
+            <p>Comunes a múltiples industrias</p>
+          </div>
+          <div class="c-level">
+            <div class="c-level-num">III</div>
+            <div class="c-level-name">Industry Architectures</div>
+            <p>Específicas a sectores industriales</p>
+          </div>
+          <div class="c-level">
+            <div class="c-level-num">IV</div>
+            <div class="c-level-name">Organization-Specific</div>
+            <p>Propias de cada organización</p>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top: 5rem" data-aos="fade-up">
+        <div class="accordion">
+          <button class="accordion-trigger" onclick="toggleAcc(this)">
+            <div class="accordion-trigger-left">
+              <span class="accordion-index">◉</span>
+              <div>
+                <div class="accordion-title">Architecture Repository</div>
+                <div class="accordion-subtitle">
+                  Repositorio central de todos los artefactos arquitectónicos
+                </div>
+              </div>
+            </div>
+            <div class="accordion-icon">+</div>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-inner">
+              <div>
+                <p>
+                  El Architecture Repository almacena y gestiona todos los
+                  artefactos generados durante el proceso ADM. Facilita la
+                  reutilización y colaboración entre equipos.
+                </p>
+              </div>
+              <div>
+                <div class="tags" style="flex-direction: column; gap: 0.4rem">
+                  <span class="tag b">Reference Library</span
+                  ><span class="tag b">Architecture Landscape</span
+                  ><span class="tag b">Standards Information Base</span
+                  ><span class="tag">Governance Log</span
+                  ><span class="tag">Architecture Metamodel</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gobernanza">
+      <div class="section-header">
+        <div class="section-num" data-aos="fade-right">06</div>
+        <div>
+          <h2 data-aos="fade-up">
+            Architecture Capability Framework<span
+              >Gobernanza y organización de la práctica arquitectónica</span
+            >
+          </h2>
+        </div>
+      </div>
+      <div
+        style="
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 4rem;
+          align-items: start;
+        "
+      >
+        <div data-aos="fade-right">
+          <div
+            style="
+              font-family: &quot;DM Mono&quot;, monospace;
+              font-size: 0.62rem;
+              letter-spacing: 0.2em;
+              text-transform: uppercase;
+              color: var(--blue);
+              margin-bottom: 2rem;
+            "
+          >
+            Estructura Organizacional
+          </div>
+          <div class="org-chart">
+            <div class="org-node top">
+              <div class="org-name">Chief Architect</div>
+              <span class="org-role">Líder de la práctica de arquitectura</span>
+            </div>
+            <div class="org-connector"></div>
+            <div class="org-level">
+              <div class="org-node">
+                <div class="org-name">Architecture Board</div>
+                <span class="org-role"
+                  >Gobernanza y decisiones estratégicas</span
+                >
+              </div>
+            </div>
+            <div class="org-connector"></div>
+            <div class="org-level" style="gap: 1px">
+              <div class="org-node" style="min-width: 0; flex: 1">
+                <div class="org-name">Domain Architects</div>
+                <span class="org-role">Especialistas por dominio</span>
+              </div>
+              <div class="org-node" style="min-width: 0; flex: 1">
+                <div class="org-name">Solution Architects</div>
+                <span class="org-role">Implementación técnica</span>
+              </div>
+            </div>
+          </div>
+          <div
+            style="
+              margin-top: 3rem;
+              border: 1px solid var(--line);
+              padding: 1.5rem;
+            "
+          >
+            <div
+              style="
+                font-family: &quot;DM Mono&quot;, monospace;
+                font-size: 0.58rem;
+                letter-spacing: 0.15em;
+                color: var(--green);
+                margin-bottom: 1rem;
+              "
+            >
+              Objetivos de la Gobernanza
+            </div>
+            <div class="tags">
+              <span class="tag g">Alineación Estratégica</span
+              ><span class="tag g">Control de Riesgos</span
+              ><span class="tag">Maximizar Reutilización</span
+              ><span class="tag">Proteger Activos</span>
+            </div>
+          </div>
+        </div>
+        <div data-aos="fade-left">
+          <div
+            style="
+              font-family: &quot;DM Mono&quot;, monospace;
+              font-size: 0.62rem;
+              letter-spacing: 0.2em;
+              text-transform: uppercase;
+              color: var(--blue);
+              margin-bottom: 1.8rem;
+            "
+          >
+            Procesos Clave de Gobernanza
+          </div>
+          <div class="accordion">
+            <button
+              class="accordion-trigger"
+              onclick="toggleAcc(this)"
+              style="padding: 1.3rem 1.5rem"
+            >
+              <div class="accordion-trigger-left">
+                <span class="accordion-index">G1</span>
+                <div>
+                  <div class="accordion-title" style="font-size: 1rem">
+                    Architecture Governance
+                  </div>
+                </div>
+              </div>
+              <div
+                class="accordion-icon"
+                style="width: 26px; height: 26px; font-size: 1rem"
+              >
+                +
+              </div>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-inner solo">
+                <p>
+                  Marco de control que asegura que las decisiones
+                  arquitectónicas estén alineadas con la estrategia empresarial
+                  y los principios establecidos.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="accordion">
+            <button
+              class="accordion-trigger"
+              onclick="toggleAcc(this)"
+              style="padding: 1.3rem 1.5rem"
+            >
+              <div class="accordion-trigger-left">
+                <span class="accordion-index">G2</span>
+                <div>
+                  <div class="accordion-title" style="font-size: 1rem">
+                    Compliance Reviews
+                  </div>
+                </div>
+              </div>
+              <div
+                class="accordion-icon"
+                style="width: 26px; height: 26px; font-size: 1rem"
+              >
+                +
+              </div>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-inner solo">
+                <p>
+                  Revisiones formales para verificar que los proyectos en
+                  ejecución cumplen con los principios y estándares de
+                  arquitectura definidos.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="accordion">
+            <button
+              class="accordion-trigger"
+              onclick="toggleAcc(this)"
+              style="padding: 1.3rem 1.5rem"
+            >
+              <div class="accordion-trigger-left">
+                <span class="accordion-index">G3</span>
+                <div>
+                  <div class="accordion-title" style="font-size: 1rem">
+                    Architecture Contracts
+                  </div>
+                </div>
+              </div>
+              <div
+                class="accordion-icon"
+                style="width: 26px; height: 26px; font-size: 1rem"
+              >
+                +
+              </div>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-inner solo">
+                <p>
+                  Acuerdos formales entre el equipo de desarrollo y la función
+                  de arquitectura que garantizan el cumplimiento de los
+                  estándares durante la implementación.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top: 3rem">
+            <div
+              style="
+                font-family: &quot;DM Mono&quot;, monospace;
+                font-size: 0.62rem;
+                letter-spacing: 0.2em;
+                text-transform: uppercase;
+                color: var(--blue);
+                margin-bottom: 1.5rem;
+              "
+            >
+              Las 4 Capas Integradas de TOGAF
+            </div>
+            <div class="layers">
+              <div class="layer">
+                <div class="layer-name">Gobernanza</div>
+                <div class="layer-sub">Architecture Capability Framework</div>
+              </div>
+              <div class="layer">
+                <div class="layer-name">Método</div>
+                <div class="layer-sub">
+                  ADM — Architecture Development Method
+                </div>
+              </div>
+              <div class="layer">
+                <div class="layer-name">Contenido</div>
+                <div class="layer-sub">Architecture Content Framework</div>
+              </div>
+              <div class="layer">
+                <div class="layer-name">Activos & Reutilización</div>
+                <div class="layer-sub">Enterprise Continuum + Repository</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee-strip">
+      <div class="marquee-inner" style="animation-direction: reverse">
+        <span>FOUNDATION</span><span class="b">ARCHITECTURE VISION</span
+        ><span>BUSINESS ARCHITECTURE</span><span class="g">GAP ANALYSIS</span>
+        <span>BUILDING BLOCKS</span><span class="b">CAPABILITY PLANNING</span
+        ><span>COMPLIANCE</span><span class="g">ARCHITECTURE BOARD</span>
+        <span>FOUNDATION</span><span class="b">ARCHITECTURE VISION</span
+        ><span>BUSINESS ARCHITECTURE</span><span class="g">GAP ANALYSIS</span>
+        <span>BUILDING BLOCKS</span><span class="b">CAPABILITY PLANNING</span
+        ><span>COMPLIANCE</span><span class="g">ARCHITECTURE BOARD</span>
+      </div>
+    </div>
+
+    <section id="explorador" class="navy">
+      <div class="section-header">
+        <div class="section-num" data-aos="fade-right">07</div>
+        <div>
+          <h2 data-aos="fade-up">
+            Explorador Interactivo<span
+              >Navega los componentes del marco TOGAF en profundidad</span
+            >
+          </h2>
+        </div>
+      </div>
+      <div class="explorer-wrap" data-aos="fade-up">
+        <div class="explorer-nav">
+          <button class="exp-btn active" onclick="showPanel('adm-exp', this)">
+            <div class="exp-dot"></div>
+            <div class="exp-btn-label">ADM<br />Fases del Ciclo</div>
+          </button>
+          <button class="exp-btn" onclick="showPanel('dom-exp', this)">
+            <div class="exp-dot"></div>
+            <div class="exp-btn-label">Dominios<br />Las 4 Perspectivas</div>
+          </button>
+          <button class="exp-btn" onclick="showPanel('acf-exp', this)">
+            <div class="exp-dot"></div>
+            <div class="exp-btn-label">Content Framework<br />Artefactos</div>
+          </button>
+          <button class="exp-btn" onclick="showPanel('ent-exp', this)">
+            <div class="exp-dot"></div>
+            <div class="exp-btn-label">Enterprise<br />Continuum</div>
+          </button>
+          <button class="exp-btn" onclick="showPanel('gov-exp', this)">
+            <div class="exp-dot"></div>
+            <div class="exp-btn-label">Gobernanza<br />ACF</div>
+          </button>
+          <button class="exp-btn" onclick="showPanel('int-exp', this)">
+            <div class="exp-dot"></div>
+            <div class="exp-btn-label">Integración<br />Beneficios</div>
+          </button>
+        </div>
+        <div id="adm-exp" class="explorer-panel active">
+          <div class="exp-panel-tag">Componente Central</div>
+          <div class="exp-panel-title">Architecture Development Method</div>
+          <div class="exp-panel-body">
+            El ADM es el núcleo de TOGAF: un ciclo iterativo de 8 fases +
+            Requirements Management que guía el desarrollo de arquitecturas
+            desde la visión estratégica hasta la gobernanza de la
+            implementación.
+          </div>
+          <div class="exp-grid">
+            <div class="exp-grid-item">
+              <div class="exp-grid-item-title">Iterativo</div>
+              <p>
+                Las fases pueden repetirse y refinarse según las necesidades de
+                la organización
+              </p>
+            </div>
+            <div class="exp-grid-item">
+              <div class="exp-grid-item-title">Adaptable</div>
+              <p>
+                Se adapta a contextos, industrias y tamaños organizacionales
+                distintos
+              </p>
+            </div>
+            <div class="exp-grid-item">
+              <div class="exp-grid-item-title">Integrable</div>
+              <p>Compatible con ITIL, COBIT, PMBOK, SAFe y otros frameworks</p>
+            </div>
+            <div class="exp-grid-item">
+              <div class="exp-grid-item-title">Requirements Mgmt</div>
+              <p>
+                Función transversal que gestiona requisitos durante todo el
+                ciclo ADM
+              </p>
+            </div>
+          </div>
+        </div>
+        <div id="dom-exp" class="explorer-panel">
+          <div class="exp-panel-tag">Perspectivas de Análisis</div>
+          <div class="exp-panel-title">Los 4 Dominios de Arquitectura</div>
+          <div class="exp-panel-body">
+            TOGAF estructura la arquitectura en cuatro dominios que representan
+            diferentes perspectivas de la organización, garantizando una visión
+            completa desde la estrategia hasta la infraestructura.
+          </div>
+          <div class="exp-grid">
+            <div class="exp-grid-item">
+              <div class="exp-grid-item-title">🏛 Negocio</div>
+              <p>
+                Estrategia, procesos, organización y motivaciones empresariales
+              </p>
+            </div>
+            <div class="exp-grid-item">
+              <div class="exp-grid-item-title">🗄 Datos</div>
+              <p>Gestión, estructura y calidad de la información empresarial</p>
+            </div>
+            <div class="exp-grid-item">
+              <div class="exp-grid-item-title">⚙ Aplicaciones</div>
+              <p>Sistemas, software y servicios que soportan los procesos</p>
+            </div>
+            <div class="exp-grid-item">
+              <div class="exp-grid-item-title">🖧 Tecnología</div>
+              <p>Infraestructura, plataformas, redes y componentes técnicos</p>
+            </div>
+          </div>
+        </div>
+        <div id="acf-exp" class="explorer-panel">
+          <div class="exp-panel-tag">Estructura de Información</div>
+          <div class="exp-panel-title">Architecture Content Framework</div>
+          <div class="exp-panel-body">
+            Define cómo estructurar toda la información generada durante el
+            proceso. Organiza el contenido en Deliverables, Artefactos y
+            Building Blocks, permitiendo modularidad y reutilización.
+          </div>
+          <div class="exp-grid">
+            <div class="exp-grid-item">
+              <div class="exp-grid-item-title">Deliverables</div>
+              <p>
+                Productos formales aprobados: Architecture Vision, Definition
+                Document, Roadmap
+              </p>
+            </div>
+            <div class="exp-grid-item">
+              <div class="exp-grid-item-title">Artefactos</div>
+              <p>
+                Catálogos, matrices y diagramas de aspectos arquitectónicos
+                específicos
+              </p>
+            </div>
+            <div class="exp-grid-item">
+              <div class="exp-grid-item-title">ABB</div>
+              <p>
+                Architecture Building Blocks: capacidades arquitectónicas
+                independientes de implementación
+              </p>
+            </div>
+            <div class="exp-grid-item">
+              <div class="exp-grid-item-title">SBB</div>
+              <p>
+                Solution Building Blocks: implementaciones tecnológicas
+                concretas que satisfacen los ABB
+              </p>
+            </div>
+          </div>
+        </div>
+        <div id="ent-exp" class="explorer-panel">
+          <div class="exp-panel-tag">Modelo Conceptual</div>
+          <div class="exp-panel-title">Enterprise Continuum & Repository</div>
+          <div class="exp-panel-body">
+            Modelo que organiza los artefactos desde lo más genérico hasta lo
+            específico de la organización. Facilita la reutilización en dos
+            dimensiones: Architecture Continuum y Solutions Continuum.
+          </div>
+          <div class="exp-grid">
+            <div class="exp-grid-item">
+              <div class="exp-grid-item-title">Architecture Continuum</div>
+              <p>
+                Foundation → Common Systems → Industry → Organization-Specific
+              </p>
+            </div>
+            <div class="exp-grid-item">
+              <div class="exp-grid-item-title">Solutions Continuum</div>
+              <p>
+                Evolución de soluciones tecnológicas de lo genérico a lo
+                propietario
+              </p>
+            </div>
+            <div class="exp-grid-item">
+              <div class="exp-grid-item-title">Architecture Repository</div>
+              <p>
+                Repositorio central: Reference Library, Landscape, Standards
+                Base, Governance Log
+              </p>
+            </div>
+            <div class="exp-grid-item">
+              <div class="exp-grid-item-title">Reutilización</div>
+              <p>
+                Principio clave: reusar antes de comprar, comprar antes de
+                construir
+              </p>
+            </div>
+          </div>
+        </div>
+        <div id="gov-exp" class="explorer-panel">
+          <div class="exp-panel-tag">Capacity Framework</div>
+          <div class="exp-panel-title">Architecture Capability Framework</div>
+          <div class="exp-panel-body">
+            Define cómo debe organizarse la práctica de arquitectura. Incluye
+            estructura organizacional, roles clave, procesos de gobernanza y los
+            mecanismos para garantizar alineación y control.
+          </div>
+          <div class="exp-grid">
+            <div class="exp-grid-item">
+              <div class="exp-grid-item-title">Chief Architect</div>
+              <p>
+                Líder de la práctica, responsable de la estrategia
+                arquitectónica global
+              </p>
+            </div>
+            <div class="exp-grid-item">
+              <div class="exp-grid-item-title">Architecture Board</div>
+              <p>
+                Órgano de decisión para aprobaciones y resolución de conflictos
+                arquitectónicos
+              </p>
+            </div>
+            <div class="exp-grid-item">
+              <div class="exp-grid-item-title">Governance</div>
+              <p>
+                Compliance Reviews, Architecture Contracts y Architecture
+                Governance Process
+              </p>
+            </div>
+            <div class="exp-grid-item">
+              <div class="exp-grid-item-title">Objetivos</div>
+              <p>
+                Alineación estratégica, control de riesgos, reutilización
+                máxima, protección de activos
+              </p>
+            </div>
+          </div>
+        </div>
+        <div id="int-exp" class="explorer-panel">
+          <div class="exp-panel-tag">Visión Sistémica</div>
+          <div class="exp-panel-title">
+            Integración & Beneficios Estratégicos
+          </div>
+          <div class="exp-panel-body">
+            TOGAF funciona como una arquitectura de gestión de la arquitectura
+            empresarial. Sus cuatro capas trabajan de manera sinérgica para
+            convertir la arquitectura en una disciplina estratégica de la
+            organización.
+          </div>
+          <div class="exp-grid">
+            <div class="exp-grid-item">
+              <div class="exp-grid-item-title">Alineación</div>
+              <p>
+                Conecta directamente la estrategia de negocio con los sistemas
+                tecnológicos
+              </p>
+            </div>
+            <div class="exp-grid-item">
+              <div class="exp-grid-item-title">Complejidad</div>
+              <p>
+                Gestiona la complejidad organizacional con estructura y método
+                probado
+              </p>
+            </div>
+            <div class="exp-grid-item">
+              <div class="exp-grid-item-title">Transformación</div>
+              <p>
+                Facilita la transformación digital de manera controlada y
+                sostenida
+              </p>
+            </div>
+            <div class="exp-grid-item">
+              <div class="exp-grid-item-title">Interoperabilidad</div>
+              <p>
+                Mejora la reutilización y compatibilidad de sistemas en toda la
+                empresa
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz" class="navy">
+      <div class="section-header">
+        <div class="section-num" data-aos="fade-right">08</div>
+        <div>
+          <h2 data-aos="fade-up">
+            Quiz TOGAF<span>Pon a prueba tu comprensión del marco</span>
+          </h2>
+        </div>
+      </div>
+      <div class="quiz-wrap" data-aos="fade-up">
+        <div id="quiz-container">
+          <div class="quiz-progress-label">
+            <span id="q-prog-txt">Pregunta 1 de 8</span>
+            <span id="q-score-live" style="color: var(--blue)">Puntaje: 0</span>
+          </div>
+          <div class="quiz-progress-bar-wrap">
+            <div
+              class="quiz-progress-bar"
+              id="q-prog-bar"
+              style="width: 12.5%"
+            ></div>
+          </div>
+          <div id="q-num" class="quiz-question-num">PREGUNTA 01 / 08</div>
+          <div id="q-text" class="quiz-question-text"></div>
+          <div class="quiz-options" id="q-options"></div>
+          <div class="quiz-feedback" id="q-feedback"></div>
+          <div class="quiz-nav">
+            <button
+              class="btn btn-primary"
+              id="q-next"
+              onclick="nextQuestion()"
+              style="display: none"
+            >
+              Siguiente →
+            </button>
+          </div>
+        </div>
+        <div class="quiz-score-wrap" id="quiz-score">
+          <div class="score-ring">
+            <div>
+              <div class="score-number" id="score-num">0</div>
+              <div class="score-total">de 8 correctas</div>
+            </div>
+          </div>
+          <div class="score-msg" id="score-msg"></div>
+          <div class="score-sub" id="score-sub"></div>
+          <button class="btn btn-primary" onclick="resetQuiz()">
+            Reintentar Quiz ↺
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        <div class="footer-logo">TOGAF</div>
+        <div
+          style="
+            font-family: &quot;DM Mono&quot;, monospace;
+            font-size: 0.58rem;
+            color: var(--muted);
+            letter-spacing: 0.1em;
+            margin-top: 0.5rem;
+          "
+        >
+          Marco de Arquitectura Empresarial — Versión 9.2
+        </div>
+      </div>
+      <div class="footer-meta">
+        <div>Análisis basado en TOGAF 9.2</div>
+        <div style="margin-top: 0.3rem">
+          The Open Group Architecture Framework
+        </div>
+        <span class="g">Análisis Exhaustivo © 2026</span>
+      </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script>
+      AOS.init({
+        duration: 680,
+        once: true,
+        easing: "ease-out-quart",
+        offset: 55,
+      });
+
+      function toggleAcc(trigger) {
+        const acc = trigger.closest(".accordion");
+        const isOpen = acc.classList.contains("open");
+        document.querySelectorAll(".accordion.open").forEach((el) => {
+          if (el !== acc) el.classList.remove("open");
+        });
+        acc.classList.toggle("open", !isOpen);
+      }
+
+      function showPanel(id, btn) {
+        document
+          .querySelectorAll(".explorer-panel")
+          .forEach((p) => p.classList.remove("active"));
+        document
+          .querySelectorAll(".exp-btn")
+          .forEach((b) => b.classList.remove("active"));
+        document.getElementById(id).classList.add("active");
+        btn.classList.add("active");
+      }
+
+      const questions = [
+        {
+          q: "¿Cuál es la fórmula que resume el núcleo de TOGAF?",
+          opts: [
+            "Negocio + Datos + Apps + Tecnología",
+            "Método + Contenido + Herramientas + Gobernanza",
+            "ADM + ACF + ECF + Repository",
+            "Visión + Estrategia + Implementación + Control",
+          ],
+          ans: 1,
+          fb: "TOGAF = Método (ADM) + Contenido (ACF) + Herramientas + Gobernanza. Esta fórmula resume los cuatro pilares del marco.",
+        },
+        {
+          q: "¿Qué función cumple Requirements Management en el ADM?",
+          opts: [
+            "Es la última fase del ciclo",
+            "Solo aplica a las fases B, C y D",
+            "Es una función transversal que gestiona requisitos durante todo el ciclo",
+            "Se ejecuta únicamente en la fase Preliminary",
+          ],
+          ans: 2,
+          fb: "Requirements Management es transversal al ADM: gestiona y valida los requisitos durante todas las fases del ciclo.",
+        },
+        {
+          q: "¿Cuál de estos NO es uno de los cuatro dominios de arquitectura en TOGAF?",
+          opts: [
+            "Arquitectura de Negocio",
+            "Arquitectura de Seguridad",
+            "Arquitectura de Datos",
+            "Arquitectura Tecnológica",
+          ],
+          ans: 1,
+          fb: "Los cuatro dominios son: Negocio, Datos, Aplicaciones y Tecnología. Seguridad no es un dominio formal en TOGAF 9.2.",
+        },
+        {
+          q: "¿Qué diferencia a un ABB de un SBB?",
+          opts: [
+            "Los ABB son más grandes que los SBB",
+            "ABB define capacidades arquitectónicas; SBB es la implementación concreta",
+            "Los SBB son solo para arquitectura de negocio",
+            "Son sinónimos en TOGAF",
+          ],
+          ans: 1,
+          fb: "ABB define la capacidad requerida de forma abstracta. SBB es la implementación tecnológica concreta que satisface ese ABB.",
+        },
+        {
+          q: "¿En qué fase del ADM se realizan el Gap Analysis y se identifican soluciones de transición?",
+          opts: [
+            "Fase A — Architecture Vision",
+            "Fase D — Technology Architecture",
+            "Fase E — Opportunities and Solutions",
+            "Fase H — Architecture Change Management",
+          ],
+          ans: 2,
+          fb: "La Fase E consolida el gap analysis entre arquitectura baseline y target, e identifica work packages de implementación.",
+        },
+        {
+          q: "¿Qué contiene el Architecture Repository en TOGAF?",
+          opts: [
+            "Solo los diagramas de arquitectura aprobados",
+            "Reference Library, Architecture Landscape, Standards Base, Governance Log y Architecture Metamodel",
+            "Únicamente los deliverables formales del ADM",
+            "Los contratos firmados por los stakeholders",
+          ],
+          ans: 1,
+          fb: "El Architecture Repository contiene cinco componentes: Reference Library, Architecture Landscape, Standards Information Base, Governance Log y Architecture Metamodel.",
+        },
+        {
+          q: "¿Cuál es el propósito del Enterprise Continuum?",
+          opts: [
+            "Definir roles del equipo de arquitectura",
+            "Clasificar y reutilizar artefactos desde lo genérico hasta lo específico",
+            "Planificar la migración entre arquitecturas",
+            "Gobernar la implementación de proyectos",
+          ],
+          ans: 1,
+          fb: "El Enterprise Continuum organiza los artefactos desde Foundation Architectures (genéricas) hasta Organization-Specific (propietarias), facilitando la reutilización.",
+        },
+        {
+          q: "¿Qué organismo desarrolla y mantiene el estándar TOGAF?",
+          opts: ["IEEE", "ISO", "The Open Group", "ISACA"],
+          ans: 2,
+          fb: "TOGAF es desarrollado y mantenido por The Open Group, un consorcio neutral que desarrolla estándares de tecnología empresarial.",
+        },
+      ];
+
+      let current = 0,
+        score = 0,
+        answered = false;
+
+      function renderQuestion() {
+        const q = questions[current];
+        answered = false;
+        document.getElementById("q-num").textContent =
+          `PREGUNTA ${String(current + 1).padStart(2, "0")} / 08`;
+        document.getElementById("q-text").textContent = q.q;
+        document.getElementById("q-prog-bar").style.width =
+          `${((current + 1) / questions.length) * 100}%`;
+        document.getElementById("q-prog-txt").textContent =
+          `Pregunta ${current + 1} de ${questions.length}`;
+        document.getElementById("q-score-live").textContent =
+          `Puntaje: ${score}`;
+        document.getElementById("q-next").style.display = "none";
+        const fb = document.getElementById("q-feedback");
+        fb.classList.remove("visible", "wrong-fb");
+        fb.textContent = "";
+        const optsEl = document.getElementById("q-options");
+        optsEl.innerHTML = "";
+        ["A", "B", "C", "D"].forEach((l, i) => {
+          const btn = document.createElement("button");
+          btn.className = "quiz-option";
+          btn.innerHTML = `<span class="q-letter">${l}</span><span>${q.opts[i]}</span>`;
+          btn.onclick = () => selectAnswer(i, btn);
+          optsEl.appendChild(btn);
+        });
+      }
+
+      function selectAnswer(idx, btn) {
+        if (answered) return;
+        answered = true;
+        const q = questions[current];
+        const opts = document.querySelectorAll(".quiz-option");
+        const fb = document.getElementById("q-feedback");
+        opts.forEach((o) => (o.disabled = true));
+        if (idx === q.ans) {
+          btn.classList.add("correct");
+          score++;
+          fb.textContent = "✓ Correcto. " + q.fb;
+          fb.classList.add("visible");
+        } else {
+          btn.classList.add("wrong");
+          opts[q.ans].classList.add("correct");
+          fb.textContent = "✗ Incorrecto. " + q.fb;
+          fb.classList.add("visible", "wrong-fb");
+        }
+        document.getElementById("q-score-live").textContent =
+          `Puntaje: ${score}`;
+        const nextBtn = document.getElementById("q-next");
+        nextBtn.style.display = "inline-flex";
+        nextBtn.textContent =
+          current < questions.length - 1 ? "Siguiente →" : "Ver Resultado →";
+      }
+
+      function nextQuestion() {
+        current++;
+        if (current >= questions.length) showScore();
+        else renderQuestion();
+      }
+
+      function showScore() {
+        document.getElementById("quiz-container").style.display = "none";
+        document.getElementById("quiz-score").classList.add("visible");
+        document.getElementById("score-num").textContent = score;
+        const msgs = [
+          [
+            8,
+            "¡Perfecto! Maestro TOGAF",
+            "Dominas completamente el marco de arquitectura empresarial.",
+          ],
+          [
+            6,
+            "¡Excelente comprensión!",
+            "Tienes sólido conocimiento de TOGAF. Repasa los conceptos que fallaste.",
+          ],
+          [
+            4,
+            "Buen avance",
+            "Conoces los fundamentos. Revisa las secciones de Continuum y Gobernanza.",
+          ],
+          [
+            0,
+            "Sigue estudiando",
+            "Repasa el contenido completo, especialmente el ADM y los 4 dominios.",
+          ],
+        ];
+        const [, msg, sub] = msgs.find(([n]) => score >= n);
+        document.getElementById("score-msg").textContent = msg;
+        document.getElementById("score-sub").textContent = sub;
+      }
+
+      function resetQuiz() {
+        current = 0;
+        score = 0;
+        answered = false;
+        document.getElementById("quiz-container").style.display = "block";
+        document.getElementById("quiz-score").classList.remove("visible");
+        renderQuestion();
+      }
+      renderQuestion();
+    </script>
+  </body>
+</html>
